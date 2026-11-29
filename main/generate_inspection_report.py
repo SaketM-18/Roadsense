@@ -53,6 +53,8 @@ def extract_verified_defects(df, evidence_dir=None, eps_meters=12.0, time_window
     if potholes.empty:
         return [], []
 
+    has_telemetry = ('z_score' in df.columns) and (float(df['z_score'].max()) > 0.0)
+
     visual_potholes = []
     sensor_anomalies = []
 
@@ -71,12 +73,12 @@ def extract_verified_defects(df, evidence_dir=None, eps_meters=12.0, time_window
         if box_pct > 20.0:
             continue
             
-        # 2. REJECT optical detections on smooth road with zero physical shock (flat shadows & sun glare)
-        if source == 'Vision' and z < 1.2:
+        # 2. REJECT optical detections on smooth road with zero physical shock ONLY when IMU telemetry is active
+        if has_telemetry and source == 'Vision' and z < 1.2:
             continue
             
-        # 3. Only keep detections with genuine physical evidence
-        if z < 1.2 and source != 'Fused':
+        # 3. Only keep detections with genuine physical evidence when IMU telemetry is active
+        if has_telemetry and z < 1.2 and source != 'Fused':
             continue
             
         # Spatial Clustering (merge detections within 12m or 2.5s)

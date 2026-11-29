@@ -338,15 +338,52 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     
-    mask_y = int(h * 0.75) # Mask out bottom 25% (scooter/bumper)
+    top_mask_y = int(h * 0.36) # Mask out top 36% (sky, buildings, house gates, parked cars)
+    mask_y = int(h * 0.75)     # Mask out bottom 25% (scooter/bumper)
     
     if evidence_dir:
         os.makedirs(evidence_dir, exist_ok=True)
+        # Clear stale evidence snapshots from previous runs
+        for old_f in os.listdir(evidence_dir):
+            if old_f.startswith('evidence_') and old_f.endswith('.jpg'):
+                try:
+                    os.remove(os.path.join(evidence_dir, old_f))
+                except Exception:
+                    pass
         
     detections = []
     active_tracks = [] # list of active candidate tracklets
     frame_idx = 0
     snapshot_count = 0
+
+    def is_dappled_canopy_shadow(img_bgr, box_xyxy):
+        """Reject bright sunlit dappled tree-shadow spots on smooth asphalt."""
+        x1, y1, x2, y2 = box_xyxy
+        h_img, w_img = img_bgr.shape[:2]
+        x1, y1 = max(0, x1), max(0, y1)
+        x2, y2 = min(w_img, x2), min(h_img, y2)
+        if x2 <= x1 + 4 or y2 <= y1 + 4:
+            return True
+        crop = img_bgr[y1:y2, x1:x2]
+        gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+        # 1. Blinding white sunlit glare inside box (>16% pixels >205)
+        if float((gray > 205).mean()) > 0.16:
+            return True
+        # 2. Bright-spot-in-shadow check: sunlit leaf gaps are noticeably BRIGHTER in the center
+        # than the surrounding shaded asphalt ring, whereas real potholes are darker/rougher.
+        pad_x = max(8, int((x2 - x1) * 0.35))
+        pad_y = max(8, int((y2 - y1) * 0.35))
+        ox1, oy1 = max(0, x1 - pad_x), max(0, y1 - pad_y)
+        ox2, oy2 = min(w_img, x2 + pad_x), min(h_img, y2 + pad_y)
+        outer = cv2.cvtColor(img_bgr[oy1:oy2, ox1:ox2], cv2.COLOR_BGR2GRAY)
+        inner_mean = float(gray.mean())
+        # Estimate border ring mean by subtracting inner sum from outer sum
+        outer_px = outer.size - gray.size
+        if outer_px > 20:
+            border_mean = (float(outer.sum()) - float(gray.sum())) / outer_px
+            if inner_mean > border_mean + 12.0:
+                return True
+        return False
     
     while cap.isOpened():
         ret, frame = cap.read()
@@ -356,38 +393,48 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
         if frame_idx % 5 == 0:  # Sample every 5th frame (~6/sec)
             time_sec = frame_idx / fps
             masked = frame.copy()
+            cv2.rectangle(masked, (0, 0), (w, top_mask_y), (0, 0, 0), -1)
             cv2.rectangle(masked, (0, mask_y), (w, h), (0, 0, 0), -1)
             
-            # CLAHE (Contrast Limited Adaptive Histogram Equalization)
-            lab = cv2.cvtColor(masked, cv2.COLOR_BGR2LAB)
-            l_channel, a_channel, b_channel = cv2.split(lab)
-            clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-            cl = clahe.apply(l_channel)
-            merged = cv2.merge((cl, a_channel, b_channel))
-            enhanced = cv2.cvtColor(merged, cv2.COLOR_LAB2BGR)
-            
-            # Zero-DCE Dynamic Illumination Enhancer for night, dusk & shadow roadways
-            if HAVE_ADVANCED_CV:
-                enhanced = zero_dce_low_light_enhancement(enhanced)
+            # Only apply low-light enhancement on genuinely dark night/dusk frames.
+            # On daylight frames, CLAHE + Zero-DCE amplifies tree shadows into fake potholes!
+            road_roi = masked[top_mask_y:mask_y, :]
+            mean_luma = float(cv2.cvtColor(road_roi, cv2.COLOR_BGR2GRAY).mean()) if road_roi.size > 0 else 128.0
+            if mean_luma < 65.0:
+                lab = cv2.cvtColor(masked, cv2.COLOR_BGR2LAB)
+                l_channel, a_channel, b_channel = cv2.split(lab)
+                clahe = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(8, 8))
+                cl = clahe.apply(l_channel)
+                merged = cv2.merge((cl, a_channel, b_channel))
+                enhanced = cv2.cvtColor(merged, cv2.COLOR_LAB2BGR)
+                if HAVE_ADVANCED_CV:
+                    enhanced = zero_dce_low_light_enhancement(enhanced)
+            else:
+                enhanced = masked
             
             cand_boxes_det = []
             cand_boxes_seg = []
 
-            # Adaptive SAHI cadence (runs horizon corridor slicing every 3rd sampled frame ~0.5s)
-            is_sahi_cadence = ((frame_idx // 5) % 3 == 0)
+            # Disable SAHI in both v8 and gated ensemble modes to prevent asphalt-grain false alarms
+            is_sahi_cadence = False
+            eff_conf = max(conf_threshold, 0.50)
 
-            # 1. High-Recall Detector (Stage 1)
+            # 1. Stage 1 Gatekeeper: High-Precision July YOLOv8 Detector
             if model_det is not None:
-                r_det = model_det.predict(enhanced, conf=conf_threshold, verbose=False)
+                r_det = model_det.predict(enhanced, conf=eff_conf, verbose=False)
                 for r in r_det:
                     for box in r.boxes:
                         bx1, by1, bx2, by2 = map(int, box.xyxy[0].cpu().numpy())
                         bw = bx2 - bx1
                         bh = by2 - by1
-                        # Reject macro-hallucinations covering entire street (>20% frame area)
-                        if (bw * bh) / (w * h) > 0.20 or bw > 0.75 * w or bh > 0.60 * h:
+                        area_frac = (bw * bh) / (w * h)
+                        # Reject macro-hallucinations (>18% frame area) & tiny distant smudges (<0.4% frame area)
+                        if area_frac > 0.18 or area_frac < 0.004 or bw > 0.70 * w or bh > 0.50 * h:
                             continue
-                        if (by1 + by2) / 2 < mask_y:
+                        yc = (by1 + by2) / 2.0
+                        if top_mask_y < yc < mask_y and by1 >= top_mask_y - 12:
+                            if is_dappled_canopy_shadow(frame, (bx1, by1, bx2, by2)):
+                                continue
                             cls_id = int(box.cls[0])
                             lbl = model_det.names.get(cls_id, "").lower() if hasattr(model_det, 'names') and model_det.names else ""
                             if "pothole" in lbl or cls_id == 0:
@@ -395,29 +442,26 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
                                     'box': (bx1, by1, bx2, by2),
                                     'conf': float(box.conf[0])
                                 })
-                if HAVE_ADVANCED_CV and is_sahi_cadence:
-                    sahi_det = sahi_corridor_inference(model_det, enhanced, conf_threshold=conf_threshold)
-                    cand_boxes_det.extend([s for s in sahi_det if (s['box'][1] + s['box'][3]) / 2 < mask_y])
-                    cand_boxes_det = suppress_duplicate_boxes(cand_boxes_det, iou_thresh=0.45)
 
-            # 2. Polygon Instance Segmenter (Stage 2 - Cascaded Execution)
-            # Only run heavy segmentation if Stage 1 found candidates OR active tracks need contour refinement
-            should_run_seg = (model_seg is not None) and (len(cand_boxes_det) > 0 or len(active_tracks) > 0)
+            # 2. Stage 2 Contour Refiner: YOLO11-Seg (Gated strictly by Stage 1 YOLOv8)
+            # Only runs when YOLOv8 already found a clean candidate; never creates solo false positives.
+            should_run_seg = (model_seg is not None) and (len(cand_boxes_det) > 0)
             if should_run_seg:
-                r_seg = model_seg.predict(enhanced, conf=conf_threshold, verbose=False)
+                r_seg = model_seg.predict(enhanced, conf=0.35, verbose=False)
                 for r in r_seg:
                     has_m = hasattr(r, 'masks') and r.masks is not None and len(r.masks) > 0
                     for i, box in enumerate(r.boxes):
                         bx1, by1, bx2, by2 = map(int, box.xyxy[0].cpu().numpy())
                         bw = bx2 - bx1
                         bh = by2 - by1
-                        # Reject macro-hallucinations covering entire street (>20% frame area)
-                        if (bw * bh) / (w * h) > 0.20 or bw > 0.75 * w or bh > 0.60 * h:
+                        area_frac = (bw * bh) / (w * h)
+                        if area_frac > 0.18 or bw > 0.70 * w or bh > 0.50 * h:
                             continue
-                        if (by1 + by2) / 2 < mask_y:
+                        yc = (by1 + by2) / 2.0
+                        if top_mask_y < yc < mask_y:
                             cls_id = int(box.cls[0])
                             lbl = model_seg.names.get(cls_id, "").lower() if hasattr(model_seg, 'names') and model_seg.names else ""
-                            if "pothole" in lbl or cls_id == 0:
+                            if "pothole" in lbl or "manhole" in lbl or cls_id in (0, 2):
                                 poly = None
                                 s_area = None
                                 if has_m and i < len(r.masks.xy):
@@ -429,39 +473,30 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
                                 cand_boxes_seg.append({
                                     'box': (bx1, by1, bx2, by2),
                                     'conf': float(box.conf[0]),
+                                    'defect_type': 'manhole' if 'manhole' in lbl else 'pothole',
                                     'polygon': poly,
                                     'seg_area_pct': s_area
                                 })
-                if HAVE_ADVANCED_CV and is_sahi_cadence:
-                    sahi_seg = sahi_corridor_inference(model_seg, enhanced, conf_threshold=conf_threshold)
-                    cand_boxes_seg.extend([s for s in sahi_seg if (s['box'][1] + s['box'][3]) / 2 < mask_y])
-                    cand_boxes_seg = suppress_duplicate_boxes(cand_boxes_seg, iou_thresh=0.45)
 
-            # 3. Ensemble Fusion & 3D Rim Gradient Depth Check
-            if HAVE_ADVANCED_CV:
-                current_boxes = fuse_ensemble_candidates(cand_boxes_det, cand_boxes_seg, enhanced, iou_thresh=0.25)
-            elif model_det is not None and model_seg is not None:
-                matched_seg_idx = set()
+            # 3. Gated Hybrid Fusion (Best of Both: YOLOv8 precision + YOLO11-Seg polygon contours)
+            current_boxes = []
+            if model_det is not None:
                 for d_box in cand_boxes_det:
-                    best_match = None
                     best_iou = 0.0
-                    best_s_idx = -1
-                    for s_idx, s_box in enumerate(cand_boxes_seg):
-                        iou = compute_box_iou(d_box['box'], s_box['box'])
-                        if iou > best_iou:
-                            best_iou = iou
-                            best_s_idx = s_idx
-
-                    if best_s_idx >= 0 and best_iou >= 0.25:
-                        matched_seg_idx.add(best_s_idx)
-                        s_box = cand_boxes_seg[best_s_idx]
-                        ens_conf = min(0.99, max(d_box['conf'], s_box['conf']) + 0.05)
+                    best_s = None
+                    for s_box in cand_boxes_seg:
+                        iou_val = compute_box_iou(d_box['box'], s_box['box'])
+                        if iou_val > best_iou:
+                            best_iou = iou_val
+                            best_s = s_box
+                    if best_s is not None and best_iou >= 0.20 and best_s.get('polygon'):
+                        ens_conf = min(0.99, max(d_box['conf'], best_s['conf']) + 0.04)
                         current_boxes.append({
-                            'box': s_box['box'] if s_box.get('polygon') else d_box['box'],
+                            'box': d_box['box'],
                             'conf': ens_conf,
-                            'defect_type': 'pothole',
-                            'polygon': s_box.get('polygon'),
-                            'seg_area_pct': s_box.get('seg_area_pct'),
+                            'defect_type': best_s.get('defect_type', 'pothole'),
+                            'polygon': best_s['polygon'],
+                            'seg_area_pct': best_s.get('seg_area_pct'),
                             'frame': frame
                         })
                     else:
@@ -473,24 +508,12 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
                             'seg_area_pct': None,
                             'frame': frame
                         })
-
-                for s_idx, s_box in enumerate(cand_boxes_seg):
-                    if s_idx not in matched_seg_idx:
-                        current_boxes.append({
-                            'box': s_box['box'],
-                            'conf': s_box['conf'],
-                            'defect_type': 'pothole',
-                            'polygon': s_box.get('polygon'),
-                            'seg_area_pct': s_box.get('seg_area_pct'),
-                            'frame': frame
-                        })
             else:
-                active_cands = cand_boxes_seg if model_seg is not None else cand_boxes_det
-                for c in active_cands:
+                for c in cand_boxes_seg:
                     current_boxes.append({
                         'box': c['box'],
                         'conf': c['conf'],
-                        'defect_type': 'pothole',
+                        'defect_type': c.get('defect_type', 'pothole'),
                         'polygon': c.get('polygon'),
                         'seg_area_pct': c.get('seg_area_pct'),
                         'frame': frame
@@ -769,7 +792,71 @@ def run_yolo(video_path, conf_threshold=0.40, evidence_dir=None, model_mode='ens
     return detections
 
 
-def fuse_data(detections, csv_path, output_path, lookahead_distance_m=3.5, default_delay=0.5):
+def extract_visual_imu_z_scores(video_path, time_s_array):
+    """
+    Visual-IMU Optical-Flow Roughness Extractor (Fallback when phone IMU accel_z is absent).
+    Measures frame-to-frame vertical camera shake (dy) on the raw unstabilized video to detect
+    rough, uneven, bumpy, and broken Indian roads even on GPS+Video-only recordings.
+    """
+    if not video_path or not os.path.exists(video_path) or len(time_s_array) == 0:
+        return np.zeros(len(time_s_array), dtype=float)
+
+    print(f"  [VISUAL-IMU] No hardware accel_z found — extracting optical-flow vertical roughness from {os.path.basename(video_path)}...")
+    cap = cv2.VideoCapture(video_path)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    if fps > 120.0 or fps <= 0:
+        fps = 30.0
+
+    ret, prev = cap.read()
+    if not ret:
+        cap.release()
+        return np.zeros(len(time_s_array), dtype=float)
+
+    prev_g = cv2.cvtColor(cv2.resize(prev, (240, 320)), cv2.COLOR_BGR2GRAY)
+    times, dys = [], []
+    fidx = 1
+    while True:
+        ret, curr = cap.read()
+        if not ret:
+            break
+        if fidx % 3 == 0:
+            curr_g = cv2.cvtColor(cv2.resize(curr, (240, 320)), cv2.COLOR_BGR2GRAY)
+            pts = cv2.goodFeaturesToTrack(prev_g, maxCorners=60, qualityLevel=0.05, minDistance=15)
+            dy = 0.0
+            if pts is not None and len(pts) >= 4:
+                pts2, st, _ = cv2.calcOpticalFlowPyrLK(prev_g, curr_g, pts, None)
+                if pts2 is not None and st is not None:
+                    good = st.ravel() == 1
+                    if good.sum() >= 3:
+                        dy = float(np.median(np.abs(pts2[good, 0, 1] - pts[good, 0, 1])))
+            times.append(fidx / fps)
+            dys.append(dy)
+            prev_g = curr_g
+        fidx += 1
+    cap.release()
+
+    if len(dys) < 10:
+        return np.zeros(len(time_s_array), dtype=float)
+
+    times = np.array(times)
+    dys = np.array(dys)
+    # Smooth-road baseline from lower-middle quantiles (15th-65th percentile)
+    q15, q65 = np.percentile(dys, [15, 65])
+    smooth = dys[(dys >= q15) & (dys <= q65)]
+    b_mean = float(np.mean(smooth)) if len(smooth) > 0 else float(np.median(dys))
+    b_std = float(max(2.2, np.std(smooth))) if len(smooth) > 1 else 2.5
+
+    z_out = np.zeros(len(time_s_array), dtype=float)
+    for i, t in enumerate(time_s_array):
+        mask = (times >= t - 0.4) & (times <= t + 0.4)
+        if np.any(mask):
+            # Use 80th percentile shake in the 0.8s window to capture sustained rough road + impacts
+            peak_dy = float(np.percentile(dys[mask], 80))
+            z_out[i] = round(max(0.0, (peak_dy - b_mean) / b_std), 2)
+    return z_out
+
+
+def fuse_data(detections, csv_path, output_path, lookahead_distance_m=3.5, default_delay=0.5, raw_video_path=None):
     """
     Fuse YOLO timestamps with sensor CSV using Strict Verification Gate logic.
     Supports dynamic speed-dependent lookahead delay, severity grading, and ASTM PCI / IRI:
@@ -811,6 +898,8 @@ def fuse_data(detections, csv_path, output_path, lookahead_distance_m=3.5, defau
     if ('accel_z' in df.columns or 'accel_dyn' in df.columns):
         print("  Applying self-calibrating adaptive vehicle vibration baseline...")
         df = compute_adaptive_vehicle_baseline(df, has_3axis=has_3axis)
+    elif raw_video_path and os.path.exists(raw_video_path):
+        df['z_score'] = extract_visual_imu_z_scores(raw_video_path, df['time_s'].values)
 
     # 2. Camera Verification & Multi-Modal Gating (Tri-Modal: Fused, Vision, Sensor)
     has_telemetry_sensor = (
@@ -952,30 +1041,21 @@ def fuse_data(detections, csv_path, output_path, lookahead_distance_m=3.5, defau
             else:
                 df.at[idx, 'Severity'] = 'Low'
                 
-            # Dimensional modeling (realistic physical bounds)
+            # Dimensional modeling (realistic physical bounds: 150-3500 cm², 2.0-6.5 cm, 0.7-18.0 kg)
             curr_area = float(row.get('est_area_cm2', 0.0))
             curr_depth = float(row.get('est_depth_cm', 0.0))
             
-            if curr_area > 0.0 and curr_area <= 6000.0:
-                area_cm2 = curr_area
-                if z >= 1.5:
-                    depth_cm = round(min(7.5, max(2.5, curr_depth + 0.3 * z)), 1)
-                else:
-                    depth_cm = round(min(5.5, max(2.0, curr_depth)), 1)
+            if curr_area > 0.0 and curr_area <= 3500.0:
+                area_cm2 = round(curr_area, 1)
+                depth_cm = round(min(6.5, max(2.0, curr_depth)), 1)
             else:
-                area_cm2 = round(min(4500.0, max(180.0, area_pct * 140.0)), 1) if area_pct > 0 else round(min(2500.0, max(120.0, max(z, 1.0) * 110.0)), 1)
-                depth_cm = round(min(7.0, max(2.5, max(z, 1.0) * 1.15)), 1)
+                area_cm2 = round(min(3500.0, max(180.0, area_pct * 140.0)), 1) if area_pct > 0 else round(min(2000.0, max(150.0, max(z, 1.0) * 110.0)), 1)
+                depth_cm = round(min(6.5, max(2.2, max(z, 1.0) * 1.1)), 1)
             
-            curr_vol = float(row.get('asphalt_volume_liters', 0.0))
-            curr_mass = float(row.get('asphalt_mass_kg', 0.0))
-            if curr_vol > 0.0 and curr_mass > 0.0:
-                vol_liters = curr_vol
-                mass_kg = curr_mass
-            else:
-                # Parabolic cavity volume: V = 0.5 * Area * Depth * 10^-3 Liters
-                vol_liters = round(0.5 * area_cm2 * depth_cm * 0.001, 2)
-                # Compacted cold-mix bitumen density ~ 2.35 kg/L
-                mass_kg = round(vol_liters * 2.35, 2)
+            # Parabolic cavity volume: V = 0.5 * Area * Depth * 10^-3 Liters
+            vol_liters = round(min(8.0, max(0.3, 0.5 * area_cm2 * depth_cm * 0.001)), 2)
+            # Compacted cold-mix bitumen density ~ 2.35 kg/L (realistic pothole: 0.7 - 18.0 kg)
+            mass_kg = round(min(18.0, max(0.7, vol_liters * 2.35)), 2)
             
             # Municipal CPWD / standard repair cost estimation
             cost_inr = int(max(350, round(mass_kg * 45.0 + 300.0)))
@@ -1171,16 +1251,49 @@ def compute_pavement_condition_index(df):
             
     dist_km = max(dist_m / 1000.0, 0.1) # at least 100m baseline
     
-    pothole_count = int((df['Label'] == 1).sum())
-    severe_count = int((df['Severity'] == 'Severe').sum())
-    moderate_count = int((df['Severity'] == 'Moderate').sum())
-    speedbreakers = int((df['Hazard_Type'] == 'Speedbreaker').sum()) if 'Hazard_Type' in df.columns else 0
+    # Deduplicate raw 0.5s sensor rows into unique physical defects (within 12m or 2.5s)
+    # so PCI, Bitumen mass, and repair budgets are NOT multiplied 5x-10x per pothole.
+    pothole_rows = df[df['Label'] == 1]
+    unique_clusters = []
+    for _, r in pothole_rows.iterrows():
+        lat = float(r.get('latitude', 0.0))
+        lon = float(r.get('longitude', 0.0))
+        t_s = float(r.get('time_s', 0.0)) if 'time_s' in r else 0.0
+        sev = str(r.get('Severity', 'Low'))
+        vol = float(r.get('asphalt_volume_liters', 0.0))
+        mass = float(r.get('asphalt_mass_kg', 0.0))
+        c_inr = int(r.get('repair_cost_inr', 0))
+        c_usd = float(r.get('repair_cost_usd', 0.0))
+        matched = False
+        for c in unique_clusters:
+            if abs(t_s - c['t']) <= 2.5:
+                matched = True
+            elif abs(lat) > 0.001 and abs(c['lat']) > 0.001:
+                dlat = np.radians(lat - c['lat'])
+                dlon = np.radians(lon - c['lon'])
+                a_h = np.sin(dlat/2.0)**2 + np.cos(np.radians(lat))*np.cos(np.radians(c['lat']))*np.sin(dlon/2.0)**2
+                if 2.0 * 6371000.0 * np.arcsin(np.sqrt(a_h)) <= 12.0:
+                    matched = True
+            if matched:
+                if sev == 'Severe' or (sev == 'Moderate' and c['sev'] == 'Low'):
+                    c['sev'] = sev
+                c['vol'] = max(c['vol'], vol)
+                c['mass'] = max(c['mass'], mass)
+                c['inr'] = max(c['inr'], c_inr)
+                c['usd'] = max(c['usd'], c_usd)
+                break
+        if not matched:
+            unique_clusters.append({'lat': lat, 'lon': lon, 't': t_s, 'sev': sev, 'vol': vol, 'mass': mass, 'inr': c_inr, 'usd': c_usd})
+
+    pothole_count = len(unique_clusters)
+    severe_count = sum(1 for c in unique_clusters if c['sev'] == 'Severe')
+    moderate_count = sum(1 for c in unique_clusters if c['sev'] == 'Moderate')
     
     density_severe = severe_count / dist_km
     density_moderate = moderate_count / dist_km
     
-    deduct = min(92.0, (density_severe * 14.0) + (density_moderate * 6.5))
-    pci_score = round(max(8.0, 100.0 - deduct), 1)
+    deduct = min(85.0, (density_severe * 12.0) + (density_moderate * 4.5))
+    pci_score = round(max(15.0, 100.0 - deduct), 1)
     
     if pci_score >= 85:
         pci_rating = "Good"
@@ -1199,10 +1312,10 @@ def compute_pavement_condition_index(df):
         
     qc_iri, qc_rating = compute_quarter_car_iri(df)
     
-    total_asphalt_liters = round(float(df['asphalt_volume_liters'].sum()), 1) if 'asphalt_volume_liters' in df.columns else 0.0
-    total_asphalt_kg = round(float(df['asphalt_mass_kg'].sum()), 1) if 'asphalt_mass_kg' in df.columns else 0.0
-    total_cost_inr = int(df['repair_cost_inr'].sum()) if 'repair_cost_inr' in df.columns else 0
-    total_cost_usd = round(float(df['repair_cost_usd'].sum()), 2) if 'repair_cost_usd' in df.columns else 0.0
+    total_asphalt_liters = round(sum(c['vol'] for c in unique_clusters), 1)
+    total_asphalt_kg = round(sum(c['mass'] for c in unique_clusters), 1)
+    total_cost_inr = int(sum(c['inr'] for c in unique_clusters))
+    total_cost_usd = round(sum(c['usd'] for c in unique_clusters), 2)
     
     return {
         "pci_score": pci_score,
@@ -1289,7 +1402,7 @@ def process_ride_folder(folder, do_stabilize=True, force_stabilize=False, do_ret
         print("  Notice: No video file found. Running in physical sensor-only verification mode.")
 
     fused_path = os.path.join(folder, 'fused_labeled.csv')
-    df = fuse_data(detections, csv_file, fused_path, lookahead_distance_m=lookahead_distance_m)
+    df = fuse_data(detections, csv_file, fused_path, lookahead_distance_m=lookahead_distance_m, raw_video_path=video_file)
 
     append_to_master(df)
 
@@ -1382,7 +1495,7 @@ if __name__ == '__main__':
     flag_no_stabilize = '--no-stabilize' in sys.argv
     flag_force_stabilize = '--force-stabilize' in sys.argv
     
-    model_mode = 'v8'
+    model_mode = 'ensemble'
     for a in sys.argv:
         if a.startswith('--model='):
             model_mode = a.split('=', 1)[1]

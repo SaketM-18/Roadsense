@@ -30,9 +30,13 @@ def haversine_distance(lat1, lon1, lat2, lon2):
     a = np.sin(dphi / 2.0)**2 + np.cos(phi1) * np.cos(phi2) * np.sin(dlambda / 2.0)**2
     return 2.0 * EARTH_RADIUS_METERS * np.arctan2(np.sqrt(a), np.sqrt(1.0 - a))
 
+EXCLUDED_RIDES = {'five'}
+
+
 def load_anomalies_from_rides(ride_paths):
     """
     Load all hazard detections (Label == 1) from a list of fused CSVs or directories.
+    Excludes non-road indoor test folders (e.g. 'Five') while keeping them intact on disk.
     """
     records = []
     
@@ -45,6 +49,9 @@ def load_anomalies_from_rides(ride_paths):
             csv_matches = [path]
             
         for csv_file in csv_matches:
+            ride_check = os.path.basename(os.path.dirname(os.path.abspath(csv_file))).lower()
+            if ride_check in EXCLUDED_RIDES:
+                continue
             try:
                 df = pd.read_csv(csv_file)
                 # Check for label column
@@ -164,14 +171,16 @@ def cluster_hazards(anomalies_df, eps_meters=8.0):
             repair_status = 'Under Observation'
             action = 'Routine Road Surface Monitoring'
 
-        # Dimensional modeling and asphalt/cost calculations
+        # Dimensional modeling and asphalt/cost calculations (realistic physical bounds)
         area_vals = group['est_area_cm2'].values if 'est_area_cm2' in group.columns else np.zeros(len(group))
         depth_vals = group['est_depth_cm'].values if 'est_depth_cm' in group.columns else np.zeros(len(group))
         
-        mean_area = float(np.mean(area_vals[area_vals > 0])) if np.any(area_vals > 0) else round(max(150.0, max_z * 180.0), 1)
-        mean_depth = float(np.mean(depth_vals[depth_vals > 0])) if np.any(depth_vals > 0) else round(min(12.0, max(1.5, max_z * 1.65)), 1)
-        vol_liters = round(0.5 * mean_area * mean_depth * 0.001, 2)
-        mass_kg = round(vol_liters * 2.35, 2)
+        raw_area = float(np.mean(area_vals[area_vals > 0])) if np.any(area_vals > 0) else round(max(180.0, max_z * 140.0), 1)
+        raw_depth = float(np.mean(depth_vals[depth_vals > 0])) if np.any(depth_vals > 0) else round(min(6.5, max(2.5, max_z * 1.15)), 1)
+        mean_area = round(float(np.clip(raw_area, 150.0, 3500.0)), 1)
+        mean_depth = round(float(np.clip(raw_depth, 2.0, 6.5)), 1)
+        vol_liters = round(float(np.clip(0.5 * mean_area * mean_depth * 0.001, 0.3, 8.0)), 2)
+        mass_kg = round(float(np.clip(vol_liters * 2.35, 0.7, 18.0)), 2)
         cost_inr = int(max(350, round(mass_kg * 45.0 + 300.0)))
         cost_usd = round(max(15.0, mass_kg * 0.65 + 10.0), 2)
 

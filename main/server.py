@@ -197,10 +197,12 @@ def list_rides():
                     pass
             rides.append(ride_info)
 
-    # 2. From historical test runs
+    # 2. From historical test runs (exclude indoor test 'Five' while keeping folder on disk)
     test_dir = os.path.join(BASE_DIR, 'test')
     if os.path.exists(test_dir):
         for item in os.listdir(test_dir):
+            if item.lower() == 'five':
+                continue
             folder = os.path.join(test_dir, item)
             fused_file = os.path.join(folder, "fused_labeled.csv")
             if os.path.isdir(folder) and os.path.exists(fused_file):

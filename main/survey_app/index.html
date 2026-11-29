@@ -2021,10 +2021,8 @@
                             <div class="sim-title">AI Sensor Fusion Simulator</div>
                         </div>
                         <div class="sim-controls">
-                            <button class="sim-btn active" id="btn-mode-vision" onclick="setSimMode('vision')">Vision</button>
-                            <button class="sim-btn" id="btn-mode-lidar" onclick="setSimMode('lidar')">LiDAR</button>
-                            <button class="sim-btn" id="btn-mode-thermal" onclick="setSimMode('thermal')">Infrared</button>
-                            <button class="sim-btn" style="color:var(--brand-main); border-color:rgba(204,255,0,0.4);" onclick="triggerPotholeEvent()">+ Impact</button>
+                            <button class="sim-btn active" id="btn-mode-vision" onclick="setSimMode('vision')">YOLOv8 Vision + IMU</button>
+                            <button class="sim-btn" style="color:var(--brand-main); border-color:rgba(204,255,0,0.4);" onclick="triggerPotholeEvent()">+ Simulate Impact</button>
                         </div>
                     </div>
 
@@ -2193,55 +2191,38 @@
                     </div>
                 </div>
 
-                <!-- Municipal Hazard Lifecycle & Repair Tracker -->
-                <div style="margin-top: 32px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-card);">
+                <!-- Clean Municipal Hazard Summary -->
+                <div style="margin-top: 28px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-card);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 16px;">
                         <div>
-                            <div class="hero-eyebrow" style="color:var(--brand-main); margin:0;">MUNICIPAL REPAIR LIFECYCLE</div>
-                            <div class="mono-text" style="font-size: 11px; color: var(--text-muted); margin-top:2px;">Automated multi-ride defect verification & contractor tracking</div>
+                            <div class="hero-eyebrow" style="color:var(--brand-main); margin:0;">CITYWIDE ROAD AUDIT</div>
+                            <div class="mono-text" style="font-size: 11px; color: var(--text-muted); margin-top:2px;">Deduplicated YOLOv8 + IMU verified road defects & repair estimates</div>
                         </div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <button class="btn btn-secondary" id="btn-driver-hud" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase;" onclick="toggleDriverHUD()">
-                                <span id="hud-toggle-txt">⚡ Driver HUD: OFF</span>
-                            </button>
-                            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase;" onclick="triggerAutoVerify()">
-                                <span>🛠️ Auto-Verify Repairs</span>
-                            </button>
-                            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase;" onclick="viewAggregatedCityMap()">
-                                <span>Citywide Hazard Map</span>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase;" onclick="viewAggregatedCityMap()">
+                                <span>🗺️ Citywide Hazard Map</span>
                             </button>
                             <a href="/api/hazards/export/contractor-dispatch.csv" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase; text-decoration:none;">
-                                <span>📥 Contractor CSV</span>
-                            </a>
-                            <a href="/api/hazards/export/geojson" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 11px; height:auto; text-transform:uppercase; text-decoration:none;">
-                                <span>🗺️ QGIS GeoJSON</span>
+                                <span>📥 Dispatch CSV</span>
                             </a>
                         </div>
                     </div>
-                    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top:0;">
+                    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top:0;">
                         <div class="stat-box" style="padding:14px;">
-                            <div class="stat-val" id="lc-total" style="font-size:24px;">21</div>
-                            <div class="stat-lbl">Canonical Hazards</div>
+                            <div class="stat-val" id="lc-total" style="font-size:24px;">0</div>
+                            <div class="stat-lbl">Verified Hazards</div>
                         </div>
                         <div class="stat-box" style="padding:14px;">
-                            <div class="stat-val" id="lc-urgent" style="font-size:24px; color:#ff5555;">20</div>
-                            <div class="stat-lbl">P1 Emergency Dispatches</div>
-                        </div>
-                        <div class="stat-box" style="padding:14px;">
-                            <div class="stat-val" id="lc-repaired" style="font-size:24px; color:#00f0ff;">0</div>
-                            <div class="stat-lbl">Verified Repaired</div>
-                        </div>
-                        <div class="stat-box" style="padding:14px;">
-                            <div class="stat-val" id="lc-rate" style="font-size:24px; color:var(--brand-main);">0.0%</div>
-                            <div class="stat-lbl">Resolution Rate</div>
+                            <div class="stat-val" id="lc-urgent" style="font-size:24px; color:#ff5555;">0</div>
+                            <div class="stat-lbl">Severe Potholes</div>
                         </div>
                         <div class="stat-box" style="padding:14px;">
                             <div class="stat-val" id="lc-asphalt" style="font-size:24px; color:#ffb703;">0 kg</div>
-                            <div class="stat-lbl">Cold-Mix Bitumen Needed</div>
+                            <div class="stat-lbl">Cold-Mix Bitumen</div>
                         </div>
                         <div class="stat-box" style="padding:14px;">
                             <div class="stat-val" id="lc-budget" style="font-size:24px; color:var(--brand-main);">Rs. 0</div>
-                            <div class="stat-lbl">Estimated Repair Budget</div>
+                            <div class="stat-lbl">Est. Repair Budget</div>
                         </div>
                     </div>
                 </div>
@@ -2256,10 +2237,7 @@
             <div class="action-dock">
                 <div class="magnetic-wrap" style="flex:1;">
                     <button class="btn btn-secondary magnetic-btn" style="width:100%"
-                        onclick="document.getElementById('app-modal-import').classList.add('active')"><span>Import CSV/GeoJSON</span></button>
-                </div>
-                <div class="magnetic-wrap" style="flex:1;">
-                    <button class="btn btn-secondary magnetic-btn" style="width:100%" onclick="startCalibration()"><span>Calibrate Baseline</span></button>
+                        onclick="document.getElementById('app-modal-import').classList.add('active')"><span>Import CSV / GeoJSON</span></button>
                 </div>
                 <div class="magnetic-wrap" style="flex:1;">
                     <button class="btn btn-primary magnetic-btn" style="width:100%" onclick="startRec()"><span>New Survey</span></button>
@@ -2275,11 +2253,6 @@
                     <div>
                         <div class="mono-text" style="color:var(--brand-main); font-size:12px; font-weight:700;">[ 40HZ TELEMETRY ACTIVE ]</div>
                         <div class="rec-timer" id="rec-timer">00:00</div>
-                        <div style="margin-top:6px;">
-                            <button id="btn-eco-toggle" class="btn" style="padding:4px 10px; font-size:10px; background:rgba(204,255,0,0.15); border:1px solid var(--brand-main); color:var(--brand-main); border-radius:6px; font-family:var(--font-mono); font-weight:700;" onclick="toggleEcoMode()">
-                                ⚡ ECO TRIGGER: ON (95% DATA SAVED)
-                            </button>
-                        </div>
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
                         <div class="mono-text" style="font-size:11px; background:rgba(0,0,0,0.6); padding: 6px 12px; border:1px solid var(--border); border-radius:6px;">
@@ -2397,10 +2370,7 @@
                     <button class="btn btn-secondary magnetic-btn" style="width:100%" onclick="exportCSV()"><span>Export CSV</span></button>
                 </div>
                 <div class="magnetic-wrap" style="flex:1;">
-                    <button class="btn btn-secondary magnetic-btn" style="width:100%" onclick="downloadMunicipalPdf()"><span>Municipal PDF</span></button>
-                </div>
-                <div class="magnetic-wrap" style="flex:1;">
-                    <button class="btn btn-primary magnetic-btn" style="width:100%" onclick="exportReport()"><span>Summary Text</span></button>
+                    <button class="btn btn-primary magnetic-btn" style="width:100%" onclick="downloadMunicipalPdf()"><span>Download Municipal PDF</span></button>
                 </div>
             </div>
         </div>
@@ -3748,22 +3718,25 @@
                 zoomControl: true
             }).setView([12.9716, 77.5946], 13);
 
-            // Esri World Street Map: 100% Free, NO API Key, NO 403 Blocks, Crisp Road Names
-            const streetView = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-                attribution: 'Tiles &copy; Esri',
-                maxZoom: 19
+            // Crisp OpenStreetMap Street Tiles with deep-zoom overscaling (never shows "Map data not yet available")
+            const streetView = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxNativeZoom: 19,
+                maxZoom: 22
             });
 
-            // Esri Satellite Imagery
+            // Esri Satellite Imagery (clamped native zoom to 17 so deep zoom smoothly upscales)
             const satelliteView = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri',
-                maxZoom: 19
+                maxNativeZoom: 17,
+                maxZoom: 22
             });
 
             // Esri Dark Gray Canvas
             const darkCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri',
-                maxZoom: 16
+                maxNativeZoom: 15,
+                maxZoom: 22
             });
 
             // Default: Clean, crisp, fully labeled street map

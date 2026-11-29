@@ -415,26 +415,26 @@ def compute_metric_pothole_dimensions(
         
         # Shoelace formula on ground plane (m² -> cm²)
         area_m2 = 0.5 * np.abs(np.dot(X_g, np.roll(Y_g, 1)) - np.dot(Y_g, np.roll(X_g, 1)))
-        phys_area_cm2 = float(np.clip(area_m2 * 10000.0, 100.0, 25000.0))
-        phys_w_cm = float(np.clip(np.ptp(X_g) * 100.0, 5.0, 250.0))
-        phys_l_cm = float(np.clip(np.ptp(Y_g) * 100.0, 5.0, 250.0))
+        phys_area_cm2 = float(np.clip(area_m2 * 10000.0, 150.0, 3500.0))
+        phys_w_cm = float(np.clip(np.ptp(X_g) * 100.0, 8.0, 90.0))
+        phys_l_cm = float(np.clip(np.ptp(Y_g) * 100.0, 8.0, 90.0))
     else:
-        phys_w_cm = float(np.clip((x2 - x1) * sx * 100.0, 5.0, 250.0))
-        phys_l_cm = float(np.clip(abs(dist1 - dist2) * 100.0, 5.0, 250.0))
-        phys_area_cm2 = float(np.clip(np.pi * (phys_w_cm / 2.0) * (phys_l_cm / 2.0), 100.0, 25000.0))
+        phys_w_cm = float(np.clip((x2 - x1) * sx * 100.0, 8.0, 90.0))
+        phys_l_cm = float(np.clip(abs(dist1 - dist2) * 100.0, 8.0, 90.0))
+        phys_area_cm2 = float(np.clip(np.pi * (phys_w_cm / 2.0) * (phys_l_cm / 2.0), 150.0, 3500.0))
         
     # 2. Cavity Depth Estimation (Optical Rim Contrast + Physical Wheel Impulse)
     if z_score > 0.5:
         # Multi-modal fusion depth: combines physical drop shock with rim elevation
-        depth_cm = float(np.clip(1.5 + 0.8 * rim_contrast_ratio + 1.2 * z_score, 2.5, 14.0))
+        depth_cm = float(np.clip(1.8 + 0.5 * rim_contrast_ratio + 0.8 * z_score, 2.5, 6.5))
     else:
         # Vision-only depth: optical edge contrast and perspective shadow width
-        depth_cm = float(np.clip(2.0 + 1.4 * rim_contrast_ratio, 2.5, 9.5))
+        depth_cm = float(np.clip(2.0 + 0.8 * rim_contrast_ratio, 2.5, 5.5))
         
     # 3. Parabolic Volume: V = 0.5 * Area * Depth * 10^-3 Liters
-    vol_liters = round(float(np.clip(0.5 * phys_area_cm2 * depth_cm * 0.001, 0.2, 80.0)), 2)
-    # Compacted cold-mix bitumen density: 2.35 kg/L
-    mass_kg = round(float(np.clip(vol_liters * 2.35, 0.5, 188.0)), 2)
+    vol_liters = round(float(np.clip(0.5 * phys_area_cm2 * depth_cm * 0.001, 0.3, 8.0)), 2)
+    # Compacted cold-mix bitumen density: 2.35 kg/L (realistic pothole: 1 - 18 kg)
+    mass_kg = round(float(np.clip(vol_liters * 2.35, 0.7, 18.0)), 2)
     
     # 4. Municipal CPWD repair budgeting
     cost_inr = int(max(350, round(mass_kg * 45.0 + 300.0)))
