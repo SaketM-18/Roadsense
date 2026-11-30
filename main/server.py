@@ -299,6 +299,22 @@ def get_ride_evidence_image(ride_id: str, filename: str):
     raise HTTPException(status_code=404, detail="Evidence photo not found")
 
 
+@app.get("/api/evidence/{filename}")
+def get_any_evidence_image(filename: str):
+    """Fallback lookup across all test/upload rides when a user manually uploads a fused CSV."""
+    safe_name = os.path.basename(filename)
+    for root_dir in [os.path.join(BASE_DIR, 'test'), UPLOADS_DIR]:
+        if os.path.exists(root_dir):
+            for sub in os.listdir(root_dir):
+                cand = os.path.join(root_dir, sub, "evidence", safe_name)
+                if os.path.exists(cand):
+                    return FileResponse(cand, media_type="image/jpeg")
+    local_ev = os.path.join(BASE_DIR, 'survey_app', 'evidence', safe_name)
+    if os.path.exists(local_ev):
+        return FileResponse(local_ev, media_type="image/jpeg")
+    raise HTTPException(status_code=404, detail="Evidence photo not found")
+
+
 @app.get("/api/hazards/geojson")
 def get_canonical_hazards():
     """Returns the citywide canonical clustered hazards GeoJSON."""

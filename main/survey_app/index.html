@@ -3786,10 +3786,16 @@
             $('seg-list').innerHTML = html;
             setTimeout(() => { document.querySelectorAll('.seg-bar-fill').forEach(el => el.style.width = el.getAttribute('data-w')); }, 100);
 
-            // Render Visual Evidence Gallery if evidence snapshots exist
+            // Render Visual Evidence Gallery if evidence snapshots exist (deduplicated by photo filename)
             const evContainer = $('evidence-gallery');
             if (evContainer) {
-                const evidenceRows = rows.filter(r => r.image_evidence && r.image_evidence !== 'None' && r.image_evidence !== '');
+                const seenEv = new Set();
+                const evidenceRows = rows.filter(r => {
+                    const ev = (r.image_evidence || '').trim();
+                    if (!ev || ev === 'None' || ev === 'nan' || seenEv.has(ev)) return false;
+                    seenEv.add(ev);
+                    return true;
+                });
                 if (evidenceRows.length > 0) {
                     let evHtml = `
                     <div style="margin: 32px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
@@ -3797,8 +3803,11 @@
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-bottom: 32px;">`;
                     evidenceRows.slice(0, 16).forEach(row => {
-                        const ridePrefix = state.curSurvey?.rideId ? `/api/rides/${state.curSurvey.rideId}/evidence/` : 'evidence/';
-                        const imgSrc = ridePrefix + row.image_evidence;
+                        const isHttp = window.location.protocol.startsWith('http');
+                        const ridePrefix = state.curSurvey?.rideId
+                            ? `/api/rides/${state.curSurvey.rideId}/evidence/`
+                            : (isHttp ? '/api/evidence/' : 'evidence/');
+                        const imgSrc = ridePrefix + row.image_evidence.trim();
                         const isSevere = row.Severity === 'Severe';
                         const sevColor = isSevere ? 'var(--rating-5)' : (row.Severity === 'Moderate' ? 'var(--rating-4)' : 'var(--brand-main)');
                         evHtml += `
