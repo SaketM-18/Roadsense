@@ -2,8 +2,8 @@
   "type": "FeatureCollection",
   "metadata": {
     "generated_by": "RoadSense Spatial Clustering Engine",
-    "total_raw_detections": 450,
-    "canonical_hazards": 33,
+    "total_raw_detections": 130,
+    "canonical_hazards": 45,
     "eps_meters": 8.0
   },
   "features": [
@@ -12,32 +12,140 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55479327999998,
-          12.9196318
+          77.5548,
+          12.9196083
         ]
       },
       "properties": {
         "cluster_id": 0,
-        "centroid_lat": 12.9196318,
-        "centroid_lon": 77.55479327999998,
-        "hazard_type": "Severe Distress",
+        "centroid_lat": 12.9196083,
+        "centroid_lon": 77.5548,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 576.4,
+        "est_depth_cm": 5.8,
+        "asphalt_volume_liters": 1.67,
+        "asphalt_mass_kg": 3.92,
+        "repair_cost_inr": 476,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 5.24,
+        "avg_z_score": 5.24,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5547783,
+          12.9195
+        ]
+      },
+      "properties": {
+        "cluster_id": 1,
+        "centroid_lat": 12.9195,
+        "centroid_lon": 77.5547783,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 392.7,
+        "est_depth_cm": 3.9,
+        "asphalt_volume_liters": 0.77,
+        "asphalt_mass_kg": 1.81,
+        "repair_cost_inr": 381,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 3.57,
+        "avg_z_score": 3.57,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5546133,
+          12.919115
+        ]
+      },
+      "properties": {
+        "cluster_id": 2,
+        "centroid_lat": 12.919115,
+        "centroid_lon": 77.5546133,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 499.4,
+        "est_depth_cm": 5.0,
+        "asphalt_volume_liters": 1.25,
+        "asphalt_mass_kg": 2.94,
+        "repair_cost_inr": 432,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 4.54,
+        "avg_z_score": 4.54,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55448757142857,
+          12.918626492857143
+        ]
+      },
+      "properties": {
+        "cluster_id": 3,
+        "centroid_lat": 12.918626492857143,
+        "centroid_lon": 77.55448757142857,
+        "hazard_type": "Pothole",
         "severity": "Severe",
         "confidence": "High (Multi-Ride Consensus)",
         "confidence_level": 3,
         "lifecycle_stage": "Corroborated Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 559.5,
-        "est_depth_cm": 3.9,
-        "asphalt_volume_liters": 1.09,
-        "asphalt_mass_kg": 2.56,
-        "repair_cost_inr": 415,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 1003.4,
+        "est_depth_cm": 4.1,
+        "asphalt_volume_liters": 2.06,
+        "asphalt_mass_kg": 4.84,
+        "repair_cost_inr": 518,
         "repair_cost_usd": 15.0,
-        "total_hits": 5,
+        "total_hits": 14,
         "unique_rides": 3,
-        "max_z_score": 5.24,
-        "avg_z_score": 3.52,
+        "max_z_score": 14.17,
+        "avg_z_score": 3.96,
         "contributing_rides": [
           "Four",
           "one",
@@ -50,151 +158,70 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55475874999999,
-          12.919507549999999
-        ]
-      },
-      "properties": {
-        "cluster_id": 1,
-        "centroid_lat": 12.919507549999999,
-        "centroid_lon": 77.55475874999999,
-        "hazard_type": "Speedbreaker",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 549.1,
-        "est_depth_cm": 4.1,
-        "asphalt_volume_liters": 1.13,
-        "asphalt_mass_kg": 2.66,
-        "repair_cost_inr": 420,
-        "repair_cost_usd": 15.0,
-        "total_hits": 2,
-        "unique_rides": 2,
-        "max_z_score": 3.92,
-        "avg_z_score": 3.75,
-        "contributing_rides": [
-          "Four",
-          "one"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55469202352941,
-          12.919264841176469
-        ]
-      },
-      "properties": {
-        "cluster_id": 2,
-        "centroid_lat": 12.919264841176469,
-        "centroid_lon": 77.55469202352941,
-        "hazard_type": "Rough Road",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 496.6,
-        "est_depth_cm": 3.3,
-        "asphalt_volume_liters": 0.82,
-        "asphalt_mass_kg": 1.93,
-        "repair_cost_inr": 387,
-        "repair_cost_usd": 15.0,
-        "total_hits": 17,
-        "unique_rides": 4,
-        "max_z_score": 4.54,
-        "avg_z_score": 2.96,
-        "contributing_rides": [
-          "Four",
-          "one",
-          "Three",
-          "two"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55452945,
-          12.918686524137932
-        ]
-      },
-      "properties": {
-        "cluster_id": 3,
-        "centroid_lat": 12.918686524137932,
-        "centroid_lon": 77.55452945,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 822.5,
-        "est_depth_cm": 4.4,
-        "asphalt_volume_liters": 1.81,
-        "asphalt_mass_kg": 4.25,
-        "repair_cost_inr": 491,
-        "repair_cost_usd": 15.0,
-        "total_hits": 58,
-        "unique_rides": 4,
-        "max_z_score": 14.17,
-        "avg_z_score": 4.26,
-        "contributing_rides": [
-          "Four",
-          "one",
-          "Three",
-          "two"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55441180769232,
-          12.918337715384613
+          77.554445,
+          12.9183633
         ]
       },
       "properties": {
         "cluster_id": 4,
-        "centroid_lat": 12.918337715384613,
-        "centroid_lon": 77.55441180769232,
-        "hazard_type": "Severe Distress",
+        "centroid_lat": 12.9183633,
+        "centroid_lon": 77.554445,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 422.4,
+        "est_depth_cm": 4.2,
+        "asphalt_volume_liters": 0.89,
+        "asphalt_mass_kg": 2.09,
+        "repair_cost_inr": 394,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 3.84,
+        "avg_z_score": 3.84,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5544267,
+          12.91826915
+        ]
+      },
+      "properties": {
+        "cluster_id": 5,
+        "centroid_lat": 12.91826915,
+        "centroid_lon": 77.5544267,
+        "hazard_type": "Pothole",
         "severity": "Severe",
         "confidence": "High (Multi-Ride Consensus)",
         "confidence_level": 3,
         "lifecycle_stage": "Corroborated Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 753.4,
-        "est_depth_cm": 4.7,
-        "asphalt_volume_liters": 1.77,
-        "asphalt_mass_kg": 4.16,
-        "repair_cost_inr": 487,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 424.4,
+        "est_depth_cm": 3.0,
+        "asphalt_volume_liters": 0.64,
+        "asphalt_mass_kg": 1.5,
+        "repair_cost_inr": 368,
         "repair_cost_usd": 15.0,
-        "total_hits": 13,
-        "unique_rides": 4,
-        "max_z_score": 6.97,
-        "avg_z_score": 4.4,
+        "total_hits": 2,
+        "unique_rides": 2,
+        "max_z_score": 3.23,
+        "avg_z_score": 2.32,
         "contributing_rides": [
           "Four",
-          "one",
-          "Three",
           "two"
         ]
       }
@@ -209,7 +236,7 @@
         ]
       },
       "properties": {
-        "cluster_id": 5,
+        "cluster_id": 6,
         "centroid_lat": 12.918091650000001,
         "centroid_lon": 77.55440250000001,
         "hazard_type": "Speedbreaker",
@@ -240,36 +267,71 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55418658571428,
-          12.917758214285712
+          77.5543083,
+          12.9178383
         ]
       },
       "properties": {
-        "cluster_id": 6,
-        "centroid_lat": 12.917758214285712,
-        "centroid_lon": 77.55418658571428,
-        "hazard_type": "Severe Distress",
+        "cluster_id": 7,
+        "centroid_lat": 12.9178383,
+        "centroid_lon": 77.5543083,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 421.3,
+        "est_depth_cm": 4.2,
+        "asphalt_volume_liters": 0.88,
+        "asphalt_mass_kg": 2.07,
+        "repair_cost_inr": 393,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 3.83,
+        "avg_z_score": 3.83,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55366138888888,
+          12.91784961111111
+        ]
+      },
+      "properties": {
+        "cluster_id": 8,
+        "centroid_lat": 12.91784961111111,
+        "centroid_lon": 77.55366138888888,
+        "hazard_type": "Pothole",
         "severity": "Severe",
         "confidence": "High (Multi-Ride Consensus)",
         "confidence_level": 3,
         "lifecycle_stage": "Corroborated Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 712.5,
-        "est_depth_cm": 4.4,
-        "asphalt_volume_liters": 1.57,
-        "asphalt_mass_kg": 3.69,
-        "repair_cost_inr": 466,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 1218.2,
+        "est_depth_cm": 4.2,
+        "asphalt_volume_liters": 2.56,
+        "asphalt_mass_kg": 6.02,
+        "repair_cost_inr": 571,
         "repair_cost_usd": 15.0,
-        "total_hits": 35,
-        "unique_rides": 4,
-        "max_z_score": 9.11,
-        "avg_z_score": 4.26,
+        "total_hits": 9,
+        "unique_rides": 3,
+        "max_z_score": 6.21,
+        "avg_z_score": 3.01,
         "contributing_rides": [
           "Four",
           "one",
-          "Three",
           "two"
         ]
       }
@@ -279,37 +341,34 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55364799285715,
-          12.917829292857144
+          77.55352165,
+          12.917915
         ]
       },
       "properties": {
-        "cluster_id": 7,
-        "centroid_lat": 12.917829292857144,
-        "centroid_lon": 77.55364799285715,
-        "hazard_type": "Severe Distress",
+        "cluster_id": 9,
+        "centroid_lat": 12.917915,
+        "centroid_lon": 77.55352165,
+        "hazard_type": "Pothole",
         "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 915.4,
-        "est_depth_cm": 4.4,
-        "asphalt_volume_liters": 2.01,
-        "asphalt_mass_kg": 4.72,
-        "repair_cost_inr": 512,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 527.5,
+        "est_depth_cm": 5.2,
+        "asphalt_volume_liters": 1.37,
+        "asphalt_mass_kg": 3.22,
+        "repair_cost_inr": 445,
         "repair_cost_usd": 15.0,
-        "total_hits": 42,
-        "unique_rides": 4,
-        "max_z_score": 11.55,
-        "avg_z_score": 4.56,
+        "total_hits": 2,
+        "unique_rides": 1,
+        "max_z_score": 5.91,
+        "avg_z_score": 4.79,
         "contributing_rides": [
-          "Four",
-          "one",
-          "Three",
-          "two"
+          "Four"
         ]
       }
     },
@@ -323,7 +382,7 @@
         ]
       },
       "properties": {
-        "cluster_id": 8,
+        "cluster_id": 10,
         "centroid_lat": 12.918065,
         "centroid_lon": 77.553055,
         "hazard_type": "Pothole",
@@ -359,7 +418,7 @@
         ]
       },
       "properties": {
-        "cluster_id": 9,
+        "cluster_id": 11,
         "centroid_lat": 12.91811,
         "centroid_lon": 77.5528233,
         "hazard_type": "Speedbreaker",
@@ -390,106 +449,68 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55246764705882,
-          12.918164911764707
-        ]
-      },
-      "properties": {
-        "cluster_id": 10,
-        "centroid_lat": 12.918164911764707,
-        "centroid_lon": 77.55246764705882,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 562.0,
-        "est_depth_cm": 4.1,
-        "asphalt_volume_liters": 1.15,
-        "asphalt_mass_kg": 2.7,
-        "repair_cost_inr": 422,
-        "repair_cost_usd": 15.0,
-        "total_hits": 17,
-        "unique_rides": 2,
-        "max_z_score": 6.89,
-        "avg_z_score": 3.88,
-        "contributing_rides": [
-          "Four",
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55203408,
-          12.918103655000001
-        ]
-      },
-      "properties": {
-        "cluster_id": 11,
-        "centroid_lat": 12.918103655000001,
-        "centroid_lon": 77.55203408,
-        "hazard_type": "Rough Road",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 960.6,
-        "est_depth_cm": 3.9,
-        "asphalt_volume_liters": 1.87,
-        "asphalt_mass_kg": 4.39,
-        "repair_cost_inr": 498,
-        "repair_cost_usd": 15.0,
-        "total_hits": 20,
-        "unique_rides": 2,
-        "max_z_score": 7.81,
-        "avg_z_score": 3.79,
-        "contributing_rides": [
-          "Four",
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55224782,
-          12.91783648
+          77.552675,
+          12.918135
         ]
       },
       "properties": {
         "cluster_id": 12,
-        "centroid_lat": 12.91783648,
-        "centroid_lon": 77.55224782,
-        "hazard_type": "Severe Distress",
+        "centroid_lat": 12.918135,
+        "centroid_lon": 77.552675,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 757.3,
+        "est_depth_cm": 6.5,
+        "asphalt_volume_liters": 2.46,
+        "asphalt_mass_kg": 5.78,
+        "repair_cost_inr": 560,
+        "repair_cost_usd": 15.0,
+        "total_hits": 2,
+        "unique_rides": 1,
+        "max_z_score": 6.89,
+        "avg_z_score": 6.88,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55245585,
+          12.918153616666666
+        ]
+      },
+      "properties": {
+        "cluster_id": 13,
+        "centroid_lat": 12.918153616666666,
+        "centroid_lon": 77.55245585,
+        "hazard_type": "Pothole",
         "severity": "Severe",
         "confidence": "High (Multi-Ride Consensus)",
         "confidence_level": 3,
         "lifecycle_stage": "Corroborated Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 737.2,
-        "est_depth_cm": 4.4,
-        "asphalt_volume_liters": 1.62,
-        "asphalt_mass_kg": 3.81,
-        "repair_cost_inr": 471,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 423.7,
+        "est_depth_cm": 3.9,
+        "asphalt_volume_liters": 0.83,
+        "asphalt_mass_kg": 1.95,
+        "repair_cost_inr": 388,
         "repair_cost_usd": 15.0,
-        "total_hits": 5,
+        "total_hits": 6,
         "unique_rides": 2,
-        "max_z_score": 7.38,
-        "avg_z_score": 4.36,
+        "max_z_score": 5.49,
+        "avg_z_score": 3.41,
         "contributing_rides": [
           "Four",
           "Three"
@@ -501,54 +522,124 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5526967630252,
-          12.917054873109242
-        ]
-      },
-      "properties": {
-        "cluster_id": 13,
-        "centroid_lat": 12.917054873109242,
-        "centroid_lon": 77.5526967630252,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 968.0,
-        "est_depth_cm": 4.7,
-        "asphalt_volume_liters": 2.27,
-        "asphalt_mass_kg": 5.33,
-        "repair_cost_inr": 540,
-        "repair_cost_usd": 15.0,
-        "total_hits": 119,
-        "unique_rides": 4,
-        "max_z_score": 13.33,
-        "avg_z_score": 5.15,
-        "contributing_rides": [
-          "Four",
-          "one",
-          "Three",
-          "two"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55347694444443,
-          12.917541672222221
+          77.55203664999999,
+          12.918165
         ]
       },
       "properties": {
         "cluster_id": 14,
-        "centroid_lat": 12.917541672222221,
-        "centroid_lon": 77.55347694444443,
-        "hazard_type": "Severe Distress",
+        "centroid_lat": 12.918165,
+        "centroid_lon": 77.55203664999999,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 1023.0,
+        "est_depth_cm": 4.0,
+        "asphalt_volume_liters": 2.05,
+        "asphalt_mass_kg": 4.82,
+        "repair_cost_inr": 517,
+        "repair_cost_usd": 15.0,
+        "total_hits": 2,
+        "unique_rides": 2,
+        "max_z_score": 4.77,
+        "avg_z_score": 2.5,
+        "contributing_rides": [
+          "Four",
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5520567,
+          12.9180533
+        ]
+      },
+      "properties": {
+        "cluster_id": 15,
+        "centroid_lat": 12.9180533,
+        "centroid_lon": 77.5520567,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 485.1,
+        "est_depth_cm": 4.9,
+        "asphalt_volume_liters": 1.19,
+        "asphalt_mass_kg": 2.8,
+        "repair_cost_inr": 426,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 4.41,
+        "avg_z_score": 4.41,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55207,
+          12.9179408
+        ]
+      },
+      "properties": {
+        "cluster_id": 16,
+        "centroid_lat": 12.9179408,
+        "centroid_lon": 77.55207,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 413.0,
+        "est_depth_cm": 4.2,
+        "asphalt_volume_liters": 0.87,
+        "asphalt_mass_kg": 2.04,
+        "repair_cost_inr": 392,
+        "repair_cost_usd": 15.0,
+        "total_hits": 2,
+        "unique_rides": 1,
+        "max_z_score": 3.87,
+        "avg_z_score": 3.75,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5522804,
+          12.91782455
+        ]
+      },
+      "properties": {
+        "cluster_id": 17,
+        "centroid_lat": 12.91782455,
+        "centroid_lon": 77.5522804,
+        "hazard_type": "Speedbreaker",
         "severity": "Severe",
         "confidence": "High (Multi-Ride Consensus)",
         "confidence_level": 3,
@@ -556,19 +647,128 @@
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 1121.6,
-        "est_depth_cm": 3.9,
-        "asphalt_volume_liters": 2.19,
-        "asphalt_mass_kg": 5.15,
-        "repair_cost_inr": 532,
+        "est_area_cm2": 449.5,
+        "est_depth_cm": 3.2,
+        "asphalt_volume_liters": 0.72,
+        "asphalt_mass_kg": 1.69,
+        "repair_cost_inr": 376,
         "repair_cost_usd": 15.0,
-        "total_hits": 18,
-        "unique_rides": 3,
-        "max_z_score": 6.55,
-        "avg_z_score": 3.45,
+        "total_hits": 2,
+        "unique_rides": 2,
+        "max_z_score": 3.4,
+        "avg_z_score": 2.45,
         "contributing_rides": [
           "Four",
-          "Three",
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5524384,
+          12.91780175
+        ]
+      },
+      "properties": {
+        "cluster_id": 18,
+        "centroid_lat": 12.91780175,
+        "centroid_lon": 77.5524384,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 495.6,
+        "est_depth_cm": 3.5,
+        "asphalt_volume_liters": 0.87,
+        "asphalt_mass_kg": 2.04,
+        "repair_cost_inr": 392,
+        "repair_cost_usd": 15.0,
+        "total_hits": 2,
+        "unique_rides": 2,
+        "max_z_score": 3.57,
+        "avg_z_score": 2.64,
+        "contributing_rides": [
+          "Four",
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5525835,
+          12.9177641
+        ]
+      },
+      "properties": {
+        "cluster_id": 19,
+        "centroid_lat": 12.9177641,
+        "centroid_lon": 77.5525835,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 778.8,
+        "est_depth_cm": 6.5,
+        "asphalt_volume_liters": 2.53,
+        "asphalt_mass_kg": 5.95,
+        "repair_cost_inr": 568,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 7.08,
+        "avg_z_score": 7.08,
+        "contributing_rides": [
+          "Four"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55271461999999,
+          12.91772296
+        ]
+      },
+      "properties": {
+        "cluster_id": 20,
+        "centroid_lat": 12.91772296,
+        "centroid_lon": 77.55271461999999,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 1202.1,
+        "est_depth_cm": 4.2,
+        "asphalt_volume_liters": 2.52,
+        "asphalt_mass_kg": 5.92,
+        "repair_cost_inr": 566,
+        "repair_cost_usd": 15.0,
+        "total_hits": 5,
+        "unique_rides": 2,
+        "max_z_score": 6.77,
+        "avg_z_score": 3.09,
+        "contributing_rides": [
+          "Four",
           "two"
         ]
       }
@@ -578,34 +778,35 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5535082,
-          12.9177777
+          77.55302338571428,
+          12.917679542857142
         ]
       },
       "properties": {
-        "cluster_id": 15,
-        "centroid_lat": 12.9177777,
-        "centroid_lon": 77.5535082,
-        "hazard_type": "Severe Distress",
+        "cluster_id": 21,
+        "centroid_lat": 12.917679542857142,
+        "centroid_lon": 77.55302338571428,
+        "hazard_type": "Speedbreaker",
         "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 1639.0,
-        "est_depth_cm": 6.0,
-        "asphalt_volume_liters": 4.92,
-        "asphalt_mass_kg": 11.56,
-        "repair_cost_inr": 820,
-        "repair_cost_usd": 17.51,
-        "total_hits": 2,
-        "unique_rides": 1,
-        "max_z_score": 13.28,
-        "avg_z_score": 10.19,
+        "est_area_cm2": 1445.1,
+        "est_depth_cm": 3.9,
+        "asphalt_volume_liters": 2.82,
+        "asphalt_mass_kg": 6.63,
+        "repair_cost_inr": 598,
+        "repair_cost_usd": 15.0,
+        "total_hits": 7,
+        "unique_rides": 2,
+        "max_z_score": 13.33,
+        "avg_z_score": 3.86,
         "contributing_rides": [
-          "one"
+          "Four",
+          "Three"
         ]
       }
     },
@@ -614,34 +815,109 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5536064,
-          12.9175277
+          77.553509225,
+          12.91757085
         ]
       },
       "properties": {
-        "cluster_id": 16,
-        "centroid_lat": 12.9175277,
-        "centroid_lon": 77.5536064,
-        "hazard_type": "Severe Distress",
+        "cluster_id": 22,
+        "centroid_lat": 12.91757085,
+        "centroid_lon": 77.553509225,
+        "hazard_type": "Pothole",
+        "severity": "Severe",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 439.1,
+        "est_depth_cm": 4.0,
+        "asphalt_volume_liters": 0.88,
+        "asphalt_mass_kg": 2.07,
+        "repair_cost_inr": 393,
+        "repair_cost_usd": 15.0,
+        "total_hits": 4,
+        "unique_rides": 2,
+        "max_z_score": 4.27,
+        "avg_z_score": 3.34,
+        "contributing_rides": [
+          "Four",
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5542672,
+          12.917738183333334
+        ]
+      },
+      "properties": {
+        "cluster_id": 23,
+        "centroid_lat": 12.917738183333334,
+        "centroid_lon": 77.5542672,
+        "hazard_type": "Speedbreaker",
+        "severity": "Severe",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 590.7,
+        "est_depth_cm": 4.5,
+        "asphalt_volume_liters": 1.33,
+        "asphalt_mass_kg": 3.13,
+        "repair_cost_inr": 441,
+        "repair_cost_usd": 15.0,
+        "total_hits": 6,
+        "unique_rides": 3,
+        "max_z_score": 7.97,
+        "avg_z_score": 4.39,
+        "contributing_rides": [
+          "Four",
+          "one",
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5545883,
+          12.9190167
+        ]
+      },
+      "properties": {
+        "cluster_id": 24,
+        "centroid_lat": 12.9190167,
+        "centroid_lon": 77.5545883,
+        "hazard_type": "Pothole",
         "severity": "Severe",
         "confidence": "Medium (Strong Single-Ride Impact)",
         "confidence_level": 2,
         "lifecycle_stage": "Active Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 768.6,
-        "est_depth_cm": 4.7,
-        "asphalt_volume_liters": 1.81,
-        "asphalt_mass_kg": 4.25,
-        "repair_cost_inr": 491,
+        "action_recommendation": "Emergency Cold-mix Patching & Compaction",
+        "est_area_cm2": 356.4,
+        "est_depth_cm": 3.6,
+        "asphalt_volume_liters": 0.64,
+        "asphalt_mass_kg": 1.5,
+        "repair_cost_inr": 368,
         "repair_cost_usd": 15.0,
         "total_hits": 1,
         "unique_rides": 1,
-        "max_z_score": 4.27,
-        "avg_z_score": 4.27,
+        "max_z_score": 3.24,
+        "avg_z_score": 3.24,
         "contributing_rides": [
-          "one"
+          "Four"
         ]
       }
     },
@@ -650,15 +926,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55348023000002,
-          12.917270060000002
+          77.5546483,
+          12.9192267
         ]
       },
       "properties": {
-        "cluster_id": 17,
-        "centroid_lat": 12.917270060000002,
-        "centroid_lon": 77.55348023000002,
-        "hazard_type": "Rough Road",
+        "cluster_id": 25,
+        "centroid_lat": 12.9192267,
+        "centroid_lon": 77.5546483,
+        "hazard_type": "Speedbreaker",
         "severity": "Severe",
         "confidence": "Medium (Strong Single-Ride Impact)",
         "confidence_level": 2,
@@ -666,18 +942,18 @@
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 604.3,
-        "est_depth_cm": 3.7,
-        "asphalt_volume_liters": 1.12,
-        "asphalt_mass_kg": 2.63,
-        "repair_cost_inr": 418,
+        "est_area_cm2": 449.9,
+        "est_depth_cm": 4.5,
+        "asphalt_volume_liters": 1.01,
+        "asphalt_mass_kg": 2.37,
+        "repair_cost_inr": 407,
         "repair_cost_usd": 15.0,
-        "total_hits": 10,
+        "total_hits": 1,
         "unique_rides": 1,
-        "max_z_score": 4.94,
-        "avg_z_score": 3.36,
+        "max_z_score": 4.09,
+        "avg_z_score": 4.09,
         "contributing_rides": [
-          "one"
+          "Four"
         ]
       }
     },
@@ -686,14 +962,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5532504,
-          12.9173031
+          77.5543916,
+          12.9184166
         ]
       },
       "properties": {
-        "cluster_id": 18,
-        "centroid_lat": 12.9173031,
-        "centroid_lon": 77.5532504,
+        "cluster_id": 26,
+        "centroid_lat": 12.9184166,
+        "centroid_lon": 77.5543916,
         "hazard_type": "Rough Road",
         "severity": "Moderate",
         "confidence": "Low (Single Pass Anomaly)",
@@ -702,16 +978,16 @@
         "priority": "P2 (Scheduled Maintenance)",
         "repair_status": "Queued for Maintenance",
         "action_recommendation": "Install Speed Warning Sign",
-        "est_area_cm2": 532.8,
-        "est_depth_cm": 3.3,
-        "asphalt_volume_liters": 0.88,
-        "asphalt_mass_kg": 2.07,
-        "repair_cost_inr": 393,
+        "est_area_cm2": 528.5,
+        "est_depth_cm": 2.7,
+        "asphalt_volume_liters": 0.71,
+        "asphalt_mass_kg": 1.67,
+        "repair_cost_inr": 375,
         "repair_cost_usd": 15.0,
         "total_hits": 1,
         "unique_rides": 1,
-        "max_z_score": 2.96,
-        "avg_z_score": 2.96,
+        "max_z_score": 1.51,
+        "avg_z_score": 1.51,
         "contributing_rides": [
           "one"
         ]
@@ -722,32 +998,68 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5530151,
-          12.917316366666668
+          77.5538386,
+          12.9178249
         ]
       },
       "properties": {
-        "cluster_id": 19,
-        "centroid_lat": 12.917316366666668,
-        "centroid_lon": 77.5530151,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 961.2,
-        "est_depth_cm": 4.9,
-        "asphalt_volume_liters": 2.35,
-        "asphalt_mass_kg": 5.52,
-        "repair_cost_inr": 548,
+        "cluster_id": 27,
+        "centroid_lat": 12.9178249,
+        "centroid_lon": 77.5538386,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "Low (Single Pass Anomaly)",
+        "confidence_level": 1,
+        "lifecycle_stage": "Monitoring",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 406.0,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.51,
+        "asphalt_mass_kg": 1.2,
+        "repair_cost_inr": 354,
         "repair_cost_usd": 15.0,
-        "total_hits": 3,
+        "total_hits": 1,
         "unique_rides": 1,
-        "max_z_score": 6.74,
-        "avg_z_score": 5.34,
+        "max_z_score": 1.16,
+        "avg_z_score": 1.16,
+        "contributing_rides": [
+          "one"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5530177,
+          12.9173155
+        ]
+      },
+      "properties": {
+        "cluster_id": 28,
+        "centroid_lat": 12.9173155,
+        "centroid_lon": 77.5530177,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "Low (Single Pass Anomaly)",
+        "confidence_level": 1,
+        "lifecycle_stage": "Monitoring",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 437.5,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.55,
+        "asphalt_mass_kg": 1.29,
+        "repair_cost_inr": 358,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 1.25,
+        "avg_z_score": 1.25,
         "contributing_rides": [
           "one"
         ]
@@ -763,7 +1075,7 @@
         ]
       },
       "properties": {
-        "cluster_id": 20,
+        "cluster_id": 29,
         "centroid_lat": 12.9173758,
         "centroid_lon": 77.55282925,
         "hazard_type": "Pothole",
@@ -782,8 +1094,8 @@
         "repair_cost_usd": 17.49,
         "total_hits": 2,
         "unique_rides": 1,
-        "max_z_score": 0.42,
-        "avg_z_score": 0.21,
+        "max_z_score": 0.0,
+        "avg_z_score": 0.0,
         "contributing_rides": [
           "one"
         ]
@@ -794,32 +1106,104 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.55248918604651,
-          12.91580468604651
+          77.5526614,
+          12.9170802
         ]
       },
       "properties": {
-        "cluster_id": 21,
-        "centroid_lat": 12.91580468604651,
-        "centroid_lon": 77.55248918604651,
+        "cluster_id": 30,
+        "centroid_lat": 12.9170802,
+        "centroid_lon": 77.5526614,
         "hazard_type": "Severe Distress",
         "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 1100.9,
-        "est_depth_cm": 4.8,
-        "asphalt_volume_liters": 2.64,
-        "asphalt_mass_kg": 6.2,
-        "repair_cost_inr": 579,
+        "est_area_cm2": 1095.5,
+        "est_depth_cm": 5.5,
+        "asphalt_volume_liters": 3.01,
+        "asphalt_mass_kg": 7.07,
+        "repair_cost_inr": 618,
         "repair_cost_usd": 15.0,
-        "total_hits": 43,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 3.13,
+        "avg_z_score": 3.13,
+        "contributing_rides": [
+          "one"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5526601,
+          12.916762466666666
+        ]
+      },
+      "properties": {
+        "cluster_id": 31,
+        "centroid_lat": 12.916762466666666,
+        "centroid_lon": 77.5526601,
+        "hazard_type": "Rough Road",
+        "severity": "Severe",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P1 (Urgent Dispatch)",
+        "repair_status": "Pending Emergency Repair",
+        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
+        "est_area_cm2": 572.8,
+        "est_depth_cm": 3.0,
+        "asphalt_volume_liters": 0.86,
+        "asphalt_mass_kg": 2.02,
+        "repair_cost_inr": 391,
+        "repair_cost_usd": 15.0,
+        "total_hits": 3,
+        "unique_rides": 1,
+        "max_z_score": 1.95,
+        "avg_z_score": 1.64,
+        "contributing_rides": [
+          "one"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55263753333334,
+          12.916516983333333
+        ]
+      },
+      "properties": {
+        "cluster_id": 32,
+        "centroid_lat": 12.916516983333333,
+        "centroid_lon": 77.55263753333334,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 420.6,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.53,
+        "asphalt_mass_kg": 1.25,
+        "repair_cost_inr": 356,
+        "repair_cost_usd": 15.0,
+        "total_hits": 6,
         "unique_rides": 2,
-        "max_z_score": 13.28,
-        "avg_z_score": 5.57,
+        "max_z_score": 1.29,
+        "avg_z_score": 1.2,
         "contributing_rides": [
           "one",
           "two"
@@ -831,14 +1215,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5545291,
-          12.9182991
+          77.5526767,
+          12.91601
         ]
       },
       "properties": {
-        "cluster_id": 22,
-        "centroid_lat": 12.9182991,
-        "centroid_lon": 77.5545291,
+        "cluster_id": 33,
+        "centroid_lat": 12.91601,
+        "centroid_lon": 77.5526767,
         "hazard_type": "Rough Road",
         "severity": "Moderate",
         "confidence": "Low (Single Pass Anomaly)",
@@ -847,18 +1231,18 @@
         "priority": "P2 (Scheduled Maintenance)",
         "repair_status": "Queued for Maintenance",
         "action_recommendation": "Install Speed Warning Sign",
-        "est_area_cm2": 450.0,
-        "est_depth_cm": 2.8,
-        "asphalt_volume_liters": 0.63,
-        "asphalt_mass_kg": 1.48,
-        "repair_cost_inr": 367,
+        "est_area_cm2": 497.0,
+        "est_depth_cm": 2.6,
+        "asphalt_volume_liters": 0.65,
+        "asphalt_mass_kg": 1.53,
+        "repair_cost_inr": 369,
         "repair_cost_usd": 15.0,
         "total_hits": 1,
         "unique_rides": 1,
-        "max_z_score": 2.5,
-        "avg_z_score": 2.5,
+        "max_z_score": 1.42,
+        "avg_z_score": 1.42,
         "contributing_rides": [
-          "Three"
+          "one"
         ]
       }
     },
@@ -867,14 +1251,51 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5545032,
-          12.918223
+          77.55240344666667,
+          12.915700766666667
         ]
       },
       "properties": {
-        "cluster_id": 23,
-        "centroid_lat": 12.918223,
-        "centroid_lon": 77.5545032,
+        "cluster_id": 34,
+        "centroid_lat": 12.915700766666667,
+        "centroid_lon": 77.55240344666667,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "High (Multi-Ride Consensus)",
+        "confidence_level": 3,
+        "lifecycle_stage": "Corroborated Defect",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 882.7,
+        "est_depth_cm": 2.7,
+        "asphalt_volume_liters": 1.19,
+        "asphalt_mass_kg": 2.8,
+        "repair_cost_inr": 426,
+        "repair_cost_usd": 15.0,
+        "total_hits": 15,
+        "unique_rides": 2,
+        "max_z_score": 1.75,
+        "avg_z_score": 1.33,
+        "contributing_rides": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55346503333334,
+          12.917850566666667
+        ]
+      },
+      "properties": {
+        "cluster_id": 35,
+        "centroid_lat": 12.917850566666667,
+        "centroid_lon": 77.55346503333334,
         "hazard_type": "Rough Road",
         "severity": "Moderate",
         "confidence": "Medium (Strong Single-Ride Impact)",
@@ -883,124 +1304,16 @@
         "priority": "P2 (Scheduled Maintenance)",
         "repair_status": "Queued for Maintenance",
         "action_recommendation": "Install Speed Warning Sign",
-        "est_area_cm2": 414.9,
-        "est_depth_cm": 2.5,
-        "asphalt_volume_liters": 0.52,
-        "asphalt_mass_kg": 1.22,
-        "repair_cost_inr": 355,
-        "repair_cost_usd": 15.0,
-        "total_hits": 2,
-        "unique_rides": 1,
-        "max_z_score": 2.32,
-        "avg_z_score": 2.3,
-        "contributing_rides": [
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.5543676,
-          12.9180003
-        ]
-      },
-      "properties": {
-        "cluster_id": 24,
-        "centroid_lat": 12.9180003,
-        "centroid_lon": 77.5543676,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 806.4,
-        "est_depth_cm": 4.9,
-        "asphalt_volume_liters": 1.98,
-        "asphalt_mass_kg": 4.65,
-        "repair_cost_inr": 509,
-        "repair_cost_usd": 15.0,
-        "total_hits": 2,
-        "unique_rides": 1,
-        "max_z_score": 5.31,
-        "avg_z_score": 4.48,
-        "contributing_rides": [
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55327761111111,
-          12.917908511111111
-        ]
-      },
-      "properties": {
-        "cluster_id": 25,
-        "centroid_lat": 12.917908511111111,
-        "centroid_lon": 77.55327761111111,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 685.2,
-        "est_depth_cm": 4.2,
-        "asphalt_volume_liters": 1.44,
-        "asphalt_mass_kg": 3.38,
-        "repair_cost_inr": 452,
-        "repair_cost_usd": 15.0,
-        "total_hits": 9,
-        "unique_rides": 1,
-        "max_z_score": 5.35,
-        "avg_z_score": 3.81,
-        "contributing_rides": [
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55296776666667,
-          12.918008899999998
-        ]
-      },
-      "properties": {
-        "cluster_id": 26,
-        "centroid_lat": 12.918008899999998,
-        "centroid_lon": 77.55296776666667,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 669.6,
-        "est_depth_cm": 4.1,
-        "asphalt_volume_liters": 1.37,
-        "asphalt_mass_kg": 3.22,
-        "repair_cost_inr": 445,
+        "est_area_cm2": 557.7,
+        "est_depth_cm": 2.9,
+        "asphalt_volume_liters": 0.81,
+        "asphalt_mass_kg": 1.9,
+        "repair_cost_inr": 386,
         "repair_cost_usd": 15.0,
         "total_hits": 3,
         "unique_rides": 1,
-        "max_z_score": 4.88,
-        "avg_z_score": 3.72,
+        "max_z_score": 1.69,
+        "avg_z_score": 1.59,
         "contributing_rides": [
           "Three"
         ]
@@ -1011,14 +1324,86 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5527317,
-          12.918085
+          77.55204665,
+          12.9182475
         ]
       },
       "properties": {
-        "cluster_id": 27,
-        "centroid_lat": 12.918085,
-        "centroid_lon": 77.5527317,
+        "cluster_id": 36,
+        "centroid_lat": 12.9182475,
+        "centroid_lon": 77.55204665,
+        "hazard_type": "Pothole",
+        "severity": "Moderate",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Skin Patching & Bitumen Sealing",
+        "est_area_cm2": 3500.0,
+        "est_depth_cm": 2.8,
+        "asphalt_volume_liters": 4.9,
+        "asphalt_mass_kg": 11.52,
+        "repair_cost_inr": 818,
+        "repair_cost_usd": 17.49,
+        "total_hits": 2,
+        "unique_rides": 1,
+        "max_z_score": 0.91,
+        "avg_z_score": 0.64,
+        "contributing_rides": [
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55341163333333,
+          12.917509433333334
+        ]
+      },
+      "properties": {
+        "cluster_id": 37,
+        "centroid_lat": 12.917509433333334,
+        "centroid_lon": 77.55341163333333,
+        "hazard_type": "Pothole",
+        "severity": "Moderate",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Skin Patching & Bitumen Sealing",
+        "est_area_cm2": 3500.0,
+        "est_depth_cm": 2.8,
+        "asphalt_volume_liters": 4.9,
+        "asphalt_mass_kg": 11.52,
+        "repair_cost_inr": 818,
+        "repair_cost_usd": 17.49,
+        "total_hits": 3,
+        "unique_rides": 1,
+        "max_z_score": 0.36,
+        "avg_z_score": 0.12,
+        "contributing_rides": [
+          "Three"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.55250276666666,
+          12.9158661
+        ]
+      },
+      "properties": {
+        "cluster_id": 38,
+        "centroid_lat": 12.9158661,
+        "centroid_lon": 77.55250276666666,
         "hazard_type": "Severe Distress",
         "severity": "Severe",
         "confidence": "Medium (Strong Single-Ride Impact)",
@@ -1027,127 +1412,17 @@
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 705.6,
-        "est_depth_cm": 4.3,
-        "asphalt_volume_liters": 1.52,
-        "asphalt_mass_kg": 3.57,
-        "repair_cost_inr": 461,
-        "repair_cost_usd": 15.0,
-        "total_hits": 2,
-        "unique_rides": 1,
-        "max_z_score": 3.95,
-        "avg_z_score": 3.92,
-        "contributing_rides": [
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.5521717,
-          12.9182483
-        ]
-      },
-      "properties": {
-        "cluster_id": 28,
-        "centroid_lat": 12.9182483,
-        "centroid_lon": 77.5521717,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "Medium (Strong Single-Ride Impact)",
-        "confidence_level": 2,
-        "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 876.6,
-        "est_depth_cm": 5.3,
-        "asphalt_volume_liters": 2.32,
-        "asphalt_mass_kg": 5.45,
-        "repair_cost_inr": 545,
-        "repair_cost_usd": 15.0,
-        "total_hits": 2,
-        "unique_rides": 1,
-        "max_z_score": 5.46,
-        "avg_z_score": 4.87,
-        "contributing_rides": [
-          "Three"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.55468548000002,
-          12.91893824
-        ]
-      },
-      "properties": {
-        "cluster_id": 29,
-        "centroid_lat": 12.91893824,
-        "centroid_lon": 77.55468548000002,
-        "hazard_type": "Rough Road",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 561.2,
+        "est_area_cm2": 659.2,
         "est_depth_cm": 3.4,
-        "asphalt_volume_liters": 0.95,
-        "asphalt_mass_kg": 2.23,
-        "repair_cost_inr": 400,
-        "repair_cost_usd": 15.0,
-        "total_hits": 5,
-        "unique_rides": 2,
-        "max_z_score": 3.5,
-        "avg_z_score": 3.12,
-        "contributing_rides": [
-          "Three",
-          "two"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.5547093,
-          12.9190557
-        ]
-      },
-      "properties": {
-        "cluster_id": 30,
-        "centroid_lat": 12.9190557,
-        "centroid_lon": 77.5547093,
-        "hazard_type": "Severe Distress",
-        "severity": "Severe",
-        "confidence": "High (Multi-Ride Consensus)",
-        "confidence_level": 3,
-        "lifecycle_stage": "Corroborated Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 722.4,
-        "est_depth_cm": 4.4,
-        "asphalt_volume_liters": 1.59,
-        "asphalt_mass_kg": 3.74,
-        "repair_cost_inr": 468,
+        "asphalt_volume_liters": 1.12,
+        "asphalt_mass_kg": 2.63,
+        "repair_cost_inr": 418,
         "repair_cost_usd": 15.0,
         "total_hits": 3,
-        "unique_rides": 2,
-        "max_z_score": 4.69,
-        "avg_z_score": 4.01,
+        "unique_rides": 1,
+        "max_z_score": 2.37,
+        "avg_z_score": 1.88,
         "contributing_rides": [
-          "Three",
           "two"
         ]
       }
@@ -1157,32 +1432,68 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5542783,
-          12.9179367
+          77.552555,
+          12.9160083
         ]
       },
       "properties": {
-        "cluster_id": 31,
-        "centroid_lat": 12.9179367,
-        "centroid_lon": 77.5542783,
+        "cluster_id": 39,
+        "centroid_lat": 12.9160083,
+        "centroid_lon": 77.552555,
         "hazard_type": "Rough Road",
-        "severity": "Severe",
+        "severity": "Moderate",
+        "confidence": "Low (Single Pass Anomaly)",
+        "confidence_level": 1,
+        "lifecycle_stage": "Monitoring",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 574.0,
+        "est_depth_cm": 3.0,
+        "asphalt_volume_liters": 0.86,
+        "asphalt_mass_kg": 2.02,
+        "repair_cost_inr": 391,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 1.64,
+        "avg_z_score": 1.64,
+        "contributing_rides": [
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5526217,
+          12.9163683
+        ]
+      },
+      "properties": {
+        "cluster_id": 40,
+        "centroid_lat": 12.9163683,
+        "centroid_lon": 77.5526217,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
         "confidence": "Medium (Strong Single-Ride Impact)",
         "confidence_level": 2,
         "lifecycle_stage": "Active Defect",
-        "priority": "P1 (Urgent Dispatch)",
-        "repair_status": "Pending Emergency Repair",
-        "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 650.7,
-        "est_depth_cm": 3.9,
-        "asphalt_volume_liters": 1.27,
-        "asphalt_mass_kg": 2.98,
-        "repair_cost_inr": 434,
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 451.5,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.56,
+        "asphalt_mass_kg": 1.32,
+        "repair_cost_inr": 359,
         "repair_cost_usd": 15.0,
         "total_hits": 2,
         "unique_rides": 1,
-        "max_z_score": 4.67,
-        "avg_z_score": 3.62,
+        "max_z_score": 1.39,
+        "avg_z_score": 1.29,
         "contributing_rides": [
           "two"
         ]
@@ -1193,14 +1504,50 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.5548133,
-          12.91932
+          77.55262723333334,
+          12.9169411
         ]
       },
       "properties": {
-        "cluster_id": 32,
-        "centroid_lat": 12.91932,
-        "centroid_lon": 77.5548133,
+        "cluster_id": 41,
+        "centroid_lat": 12.9169411,
+        "centroid_lon": 77.55262723333334,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "Medium (Strong Single-Ride Impact)",
+        "confidence_level": 2,
+        "lifecycle_stage": "Active Defect",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 425.8,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.53,
+        "asphalt_mass_kg": 1.25,
+        "repair_cost_inr": 356,
+        "repair_cost_usd": 15.0,
+        "total_hits": 3,
+        "unique_rides": 1,
+        "max_z_score": 1.28,
+        "avg_z_score": 1.22,
+        "contributing_rides": [
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5526767,
+          12.9173283
+        ]
+      },
+      "properties": {
+        "cluster_id": 42,
+        "centroid_lat": 12.9173283,
+        "centroid_lon": 77.5526767,
         "hazard_type": "Severe Distress",
         "severity": "Severe",
         "confidence": "Medium (Strong Single-Ride Impact)",
@@ -1209,16 +1556,88 @@
         "priority": "P1 (Urgent Dispatch)",
         "repair_status": "Pending Emergency Repair",
         "action_recommendation": "Reflective Thermoplastic Warning Stripes",
-        "est_area_cm2": 585.9,
-        "est_depth_cm": 3.6,
-        "asphalt_volume_liters": 1.05,
-        "asphalt_mass_kg": 2.47,
-        "repair_cost_inr": 411,
+        "est_area_cm2": 668.5,
+        "est_depth_cm": 3.5,
+        "asphalt_volume_liters": 1.17,
+        "asphalt_mass_kg": 2.75,
+        "repair_cost_inr": 424,
         "repair_cost_usd": 15.0,
         "total_hits": 2,
         "unique_rides": 1,
-        "max_z_score": 4.14,
-        "avg_z_score": 3.25,
+        "max_z_score": 2.53,
+        "avg_z_score": 1.91,
+        "contributing_rides": [
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5526817,
+          12.91745
+        ]
+      },
+      "properties": {
+        "cluster_id": 43,
+        "centroid_lat": 12.91745,
+        "centroid_lon": 77.5526817,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "Low (Single Pass Anomaly)",
+        "confidence_level": 1,
+        "lifecycle_stage": "Monitoring",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 388.5,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.49,
+        "asphalt_mass_kg": 1.15,
+        "repair_cost_inr": 352,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 1.11,
+        "avg_z_score": 1.11,
+        "contributing_rides": [
+          "two"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5540833,
+          12.9177183
+        ]
+      },
+      "properties": {
+        "cluster_id": 44,
+        "centroid_lat": 12.9177183,
+        "centroid_lon": 77.5540833,
+        "hazard_type": "Rough Road",
+        "severity": "Moderate",
+        "confidence": "Low (Single Pass Anomaly)",
+        "confidence_level": 1,
+        "lifecycle_stage": "Monitoring",
+        "priority": "P2 (Scheduled Maintenance)",
+        "repair_status": "Queued for Maintenance",
+        "action_recommendation": "Install Speed Warning Sign",
+        "est_area_cm2": 423.5,
+        "est_depth_cm": 2.5,
+        "asphalt_volume_liters": 0.53,
+        "asphalt_mass_kg": 1.25,
+        "repair_cost_inr": 356,
+        "repair_cost_usd": 15.0,
+        "total_hits": 1,
+        "unique_rides": 1,
+        "max_z_score": 1.21,
+        "avg_z_score": 1.21,
         "contributing_rides": [
           "two"
         ]

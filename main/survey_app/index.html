@@ -3718,24 +3718,26 @@
                 zoomControl: true
             }).setView([12.9716, 77.5946], 13);
 
-            // Crisp OpenStreetMap Street Tiles with deep-zoom overscaling (never shows "Map data not yet available")
-            const streetView = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors',
-                maxNativeZoom: 19,
+            // Google Street Map: Crisp Bangalore street names up to Zoom 20, no API key, no 403 blocks
+            const streetView = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                attribution: '&copy; Google Maps',
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                maxNativeZoom: 20,
                 maxZoom: 22
             });
 
-            // Esri Satellite Imagery (clamped native zoom to 17 so deep zoom smoothly upscales)
-            const satelliteView = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            // Google Hybrid Satellite + Street Labels (Zoom 20)
+            const satelliteView = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+                attribution: '&copy; Google Maps',
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                maxNativeZoom: 20,
+                maxZoom: 22
+            });
+
+            // Esri Street Backup (clamped to maxNativeZoom 17 so deep zoom never shows gray tiles)
+            const darkCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'Tiles &copy; Esri',
                 maxNativeZoom: 17,
-                maxZoom: 22
-            });
-
-            // Esri Dark Gray Canvas
-            const darkCanvas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-                attribution: 'Tiles &copy; Esri',
-                maxNativeZoom: 15,
                 maxZoom: 22
             });
 

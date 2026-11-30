@@ -840,19 +840,18 @@ def extract_visual_imu_z_scores(video_path, time_s_array):
 
     times = np.array(times)
     dys = np.array(dys)
-    # Smooth-road baseline from lower-middle quantiles (15th-65th percentile)
-    q15, q65 = np.percentile(dys, [15, 65])
-    smooth = dys[(dys >= q15) & (dys <= q65)]
-    b_mean = float(np.mean(smooth)) if len(smooth) > 0 else float(np.median(dys))
-    b_std = float(max(2.2, np.std(smooth))) if len(smooth) > 1 else 2.5
+    # Robust full-ride baseline (median + full std) so smooth stretches stay near z=0
+    # and only genuinely sustained rough/bumpy stretches exceed z >= 2.0
+    b_mean = float(np.median(dys))
+    b_std = float(max(3.0, np.std(dys)))
 
     z_out = np.zeros(len(time_s_array), dtype=float)
     for i, t in enumerate(time_s_array):
-        mask = (times >= t - 0.4) & (times <= t + 0.4)
+        mask = (times >= t - 0.5) & (times <= t + 0.5)
         if np.any(mask):
-            # Use 80th percentile shake in the 0.8s window to capture sustained rough road + impacts
-            peak_dy = float(np.percentile(dys[mask], 80))
-            z_out[i] = round(max(0.0, (peak_dy - b_mean) / b_std), 2)
+            # Use median vertical shake in 1.0s window (immune to single-frame jitters on smooth road)
+            med_dy = float(np.median(dys[mask]))
+            z_out[i] = round(max(0.0, (med_dy - b_mean) / b_std), 2)
     return z_out
 
 
