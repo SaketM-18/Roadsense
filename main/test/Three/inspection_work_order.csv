@@ -1,2 +1,2 @@
 Hazard_ID,Latitude,Longitude,Google_Maps_URL,Severity,Hazard_Type,Impact_Z_Score,Est_Area_cm2,Est_Depth_cm,Bitumen_Mass_kg,Repair_Cost_INR,IRC_Code,Prescribed_Maintenance_Action,Photo_Evidence_File
-ROADSENSE-HAZ-001,12.9182417,77.5520383,"https://www.google.com/maps/search/?api=1&query=12.918242,77.552038",Moderate,Pothole,0.91,250.0,2.5,0.7,350,IRC:SP:77-Clause 4.1,Cold-Mix Bituminous Patching & Roller Compaction,evidence_089s_1.jpg
+ROADSENSE-HAZ-001,12.9182417,77.5520383,"https://www.google.com/maps/search/?api=1&query=12.918242,77.552038",Moderate,Pothole,0.91,250.0,2.5,0.7,350,IRC:SP:77-Clause 4.1,Cold-Mix Bituminous Patching & Roller Compaction,three_evidence_089s_1.jpg

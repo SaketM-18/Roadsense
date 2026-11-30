@@ -306,12 +306,24 @@ def get_any_evidence_image(filename: str):
     for root_dir in [os.path.join(BASE_DIR, 'test'), UPLOADS_DIR]:
         if os.path.exists(root_dir):
             for sub in os.listdir(root_dir):
-                cand = os.path.join(root_dir, sub, "evidence", safe_name)
+                ev_folder = os.path.join(root_dir, sub, "evidence")
+                if not os.path.exists(ev_folder):
+                    continue
+                cand = os.path.join(ev_folder, safe_name)
                 if os.path.exists(cand):
                     return FileResponse(cand, media_type="image/jpeg")
-    local_ev = os.path.join(BASE_DIR, 'survey_app', 'evidence', safe_name)
-    if os.path.exists(local_ev):
-        return FileResponse(local_ev, media_type="image/jpeg")
+                # Backwards-compat for old cached CSV rows without ride prefix
+                for f in os.listdir(ev_folder):
+                    if f.endswith(f"_{safe_name}"):
+                        return FileResponse(os.path.join(ev_folder, f), media_type="image/jpeg")
+    local_ev_dir = os.path.join(BASE_DIR, 'survey_app', 'evidence')
+    if os.path.exists(local_ev_dir):
+        local_ev = os.path.join(local_ev_dir, safe_name)
+        if os.path.exists(local_ev):
+            return FileResponse(local_ev, media_type="image/jpeg")
+        for f in os.listdir(local_ev_dir):
+            if f.endswith(f"_{safe_name}"):
+                return FileResponse(os.path.join(local_ev_dir, f), media_type="image/jpeg")
     raise HTTPException(status_code=404, detail="Evidence photo not found")
 
 
